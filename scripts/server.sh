@@ -12,9 +12,10 @@ if [[ "${CI:-}" == true ]]; then
   fi
   spacetime version use "$server_version"
 fi
-if ! spacetime --version | grep -E " $server_version([[:space:]]|$)"; then
-  printf 'Activate SpacetimeDB %s before running the suite.
-' "$server_version" >&2
+cli_version=$(spacetime --version 2>&1)
+printf '%s\n' "$cli_version"
+if ! grep -Fq "$server_version" <<<"$cli_version"; then
+  printf 'Activate SpacetimeDB %s before running the suite.\n' "$server_version" >&2
   exit 1
 fi
 spacetime start --listen-addr 127.0.0.1:3456 --data-dir "$starfield_tmp/data" >"$starfield_tmp/server.log" 2>&1 &
