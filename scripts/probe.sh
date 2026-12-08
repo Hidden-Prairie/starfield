@@ -28,4 +28,5 @@ if [[ "${CI:-}" == true ]]; then
   printf 'Hex GET /api/packages/starfield status: '
   curl -sS -o /dev/null -w '%{http_code}\n' https://hex.pm/api/packages/starfield
 fi
+python3 priv/starfield_generate.py "$starfield_tmp/catalog-v9.json" "$starfield_tmp/bindings"
 (cd examples/probe && STARFIELD_SERVER="$server_url" gleam run)
