@@ -22,6 +22,12 @@ start(Server, Database, Token, Emit) ->
             case gen_server:start(?MODULE, {Url, Database, Secret, Emit}, [{timeout, 15000}]) of
                 {ok, _} = Client -> Client;
                 {error, schema_unavailable} -> {error, schema_unavailable};
+                {error, {Reason, Stack}} when is_list(Stack) ->
+                    io:format(standard_error, "Starfield startup ~p ~p~n",
+                        [if is_atom(Reason) -> Reason; true -> unknown end,
+                         [{M, F, case A of L when is_list(L) -> length(L); _ -> A end}
+                          || {M, F, A, _} <- Stack]]),
+                    {error, connection_unavailable};
                 {error, _} -> {error, connection_unavailable}
             end;
         error -> {error, invalid_config}
@@ -93,9 +99,30 @@ load_schema(Server, Database, Token) ->
             'Elixir.Req':get(Url, [{headers, Headers}, {redirect, false},
                                   {retry, false}, {receive_timeout, 5000},
                                   {connect_options, [{timeout, 5000}]}]),
-        {ok, ?SCHEMA:parse(Body)}
+        {ok, normalize_schema(?SCHEMA:parse(Body))}
     catch _:_ -> error
     end.
+
+%% SATS arrays of U8 and byte arrays have the same binary representation.
+normalize_schema(#{tables := Tables, reducers := Reducers} = Schema) ->
+    Normalize = fun(_, Definition) ->
+        maps:map(fun
+            (columns, Entries) -> normalize_fields(Entries);
+            (params, Entries) -> normalize_fields(Entries);
+            (_, Value) -> Value
+        end, Definition)
+    end,
+    Schema#{tables := maps:map(Normalize, Tables), reducers := maps:map(Normalize, Reducers)}.
+
+normalize_fields(Fields) ->
+    [Field#{type := normalize_type(Type)} || #{type := Type} = Field <- Fields].
+
+normalize_type({array, u8}) -> bytes;
+normalize_type({array, Item}) -> {array, normalize_type(Item)};
+normalize_type({option, Item}) -> {option, normalize_type(Item)};
+normalize_type({product, Fields}) -> {product, normalize_fields(Fields)};
+normalize_type({sum, Fields}) -> {sum, normalize_fields(Fields)};
+normalize_type(Type) -> Type.
 
 open(#session{server = Server, database = Database, token = Token} = State) ->
     Parent = self(),

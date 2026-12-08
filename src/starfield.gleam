@@ -7,10 +7,15 @@ import gleam/result
 import starfield/codec.{type Codec, type DecodeError, type Raw, type Value}
 
 pub type Client
+
 pub type Subscription
+
 pub type Call
+
 pub type Credentials
+
 pub type View
+
 pub type Transaction
 
 pub type Error {
@@ -87,11 +92,17 @@ pub fn token(credentials: Credentials) -> String
 
 /// Request a query set. Wait for its SnapshotApplied or SubscriptionRejected event.
 @external(erlang, "starfield_session", "subscribe")
-pub fn subscribe(client: Client, queries: List(String)) -> Result(Subscription, Error)
+pub fn subscribe(
+  client: Client,
+  queries: List(String),
+) -> Result(Subscription, Error)
 
 /// Remove one query set. Online requests finish at Unsubscribed.
 @external(erlang, "starfield_session", "unsubscribe")
-pub fn unsubscribe(client: Client, subscription: Subscription) -> Result(Nil, Error)
+pub fn unsubscribe(
+  client: Client,
+  subscription: Subscription,
+) -> Result(Nil, Error)
 
 /// Copy an immutable view of every subscribed table at a single cache boundary.
 @external(erlang, "starfield_session", "view")
@@ -112,15 +123,27 @@ pub fn close(client: Client) -> Nil
 /// Submit a reducer using generated arguments. Successful local submission yields
 /// a call handle. The matching ReducerFinished event reports the server outcome.
 @external(erlang, "starfield_session", "submit")
-pub fn submit(client: Client, name: String, arguments: List(#(String, Value))) -> Result(Call, Error)
+pub fn submit(
+  client: Client,
+  name: String,
+  arguments: List(#(String, Value)),
+) -> Result(Call, Error)
 
 /// Decode a table in an immutable view. Generated bindings supply the table and codec.
-pub fn rows(view: View, table: String, row: Codec(a)) -> Result(List(a), DecodeError) {
+pub fn rows(
+  view: View,
+  table: String,
+  row: Codec(a),
+) -> Result(List(a), DecodeError) {
   list.try_map(raw_rows(view, table), fn(raw) { codec.decode(row, raw) })
 }
 
 /// Decode a table's changes from a single committed transaction.
-pub fn changes(transaction: Transaction, table: String, row: Codec(a)) -> Result(List(Change(a)), DecodeError) {
+pub fn changes(
+  transaction: Transaction,
+  table: String,
+  row: Codec(a),
+) -> Result(List(Change(a)), DecodeError) {
   list.try_map(raw_changes(transaction, table), fn(change) {
     case change {
       Added(raw) -> result.map(codec.decode(row, raw), Inserted)

@@ -59,11 +59,7 @@ pub fn encode(codec: Codec(a), value: a) -> Value {
   codec.write(value)
 }
 
-pub fn field(
-  raw: Raw,
-  name: String,
-  codec: Codec(a),
-) -> Result(a, DecodeError) {
+pub fn field(raw: Raw, name: String, codec: Codec(a)) -> Result(a, DecodeError) {
   use value <- result.try(raw_field(raw, name))
   decode(codec, value)
 }
@@ -93,33 +89,24 @@ pub fn bytes() -> Codec(BitArray) {
 }
 
 pub fn identity() -> Codec(Identity) {
-  Codec(
-    fn(raw) { result.map(read_binary(raw), Identity) },
-    fn(value) {
-      let Identity(hex) = value
-      Text(hex)
-    },
-  )
+  Codec(fn(raw) { result.map(read_binary(raw), Identity) }, fn(value) {
+    let Identity(hex) = value
+    Text(hex)
+  })
 }
 
 pub fn timestamp() -> Codec(Timestamp) {
-  Codec(
-    fn(raw) { result.map(read_timestamp(raw), Timestamp) },
-    fn(value) {
-      let Timestamp(microseconds) = value
-      Integer(microseconds)
-    },
-  )
+  Codec(fn(raw) { result.map(read_timestamp(raw), Timestamp) }, fn(value) {
+    let Timestamp(microseconds) = value
+    Integer(microseconds)
+  })
 }
 
 pub fn duration() -> Codec(Duration) {
-  Codec(
-    fn(raw) { result.map(read_duration(raw), Duration) },
-    fn(value) {
-      let Duration(microseconds) = value
-      Integer(microseconds)
-    },
-  )
+  Codec(fn(raw) { result.map(read_duration(raw), Duration) }, fn(value) {
+    let Duration(microseconds) = value
+    Integer(microseconds)
+  })
 }
 
 pub fn unit() -> Codec(Nil) {
@@ -145,7 +132,9 @@ pub fn option(inner: Codec(a)) -> Codec(Option(a)) {
         Some(value) -> result.map(decode(inner, value), Some)
       }
     },
-    fn(value) { Optional(option.map(value, fn(value) { encode(inner, value) })) },
+    fn(value) {
+      Optional(option.map(value, fn(value) { encode(inner, value) }))
+    },
   )
 }
 

@@ -9,15 +9,35 @@ import starfield_bindings as catalog
 pub fn main() {
   let events = process.new_subject()
   let assert Ok(client) =
-    starfield.connect("http://127.0.0.1:3456", "starfield-catalog", None, events)
-  let assert Ok(subscription) = starfield.subscribe(client, ["SELECT * FROM item"])
-  wait_for(events, fn(event) { event == starfield.SnapshotApplied(subscription) }, 20)
+    starfield.connect(
+      "http://127.0.0.1:3456",
+      "starfield-catalog",
+      None,
+      events,
+    )
+  let assert Ok(subscription) =
+    starfield.subscribe(client, ["SELECT * FROM item"])
+  wait_for(
+    events,
+    fn(event) { event == starfield.SnapshotApplied(subscription) },
+    20,
+  )
   wait_for(events, fn(event) { event == starfield.Ready }, 20)
   let old_quantity = quantity(client)
-  let assert Ok(call) = catalog.call_assign_quantity(client, 1, old_quantity + 4)
-  wait_for(events, fn(event) { event == starfield.ReducerFinished(call, starfield.Committed) }, 20)
+  let assert Ok(call) =
+    catalog.call_assign_quantity(client, 1, old_quantity + 4)
+  wait_for(
+    events,
+    fn(event) { event == starfield.ReducerFinished(call, starfield.Committed) },
+    20,
+  )
   let new_quantity = quantity(client)
-  io.println("Paper quantity " <> int.to_string(old_quantity) <> " → " <> int.to_string(new_quantity))
+  io.println(
+    "Paper quantity "
+    <> int.to_string(old_quantity)
+    <> " → "
+    <> int.to_string(new_quantity),
+  )
   starfield.close(client)
 }
 

@@ -29,10 +29,12 @@ jobs:
       - run: bash scripts/probe.sh
       - name: Format, build and assemble
         run: |
-          gleam format src examples tests
+          gleam format src test examples tests
           git diff > /tmp/starfield-format.patch
           echo "STARFIELD_FORMAT_PATCH $(base64 -w0 /tmp/starfield-format.patch)"
           gleam check
+          gleam test
+          PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests
           gleam docs build
           gleam export hex-tarball
           bash scripts/check-archive.sh
