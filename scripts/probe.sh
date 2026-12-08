@@ -20,5 +20,12 @@ if ! command -v spacetime >/dev/null && [[ "${CI:-}" == true ]]; then
 fi
 source scripts/server.sh
 publish_fixture catalog starfield-catalog
-spacetime_version describe --server "$server_url" --anonymous --json starfield-catalog >"$starfield_tmp/catalog.json"
+spacetime describe --server "$server_url" --anonymous --json starfield-catalog >"$starfield_tmp/catalog.json"
+curl -fsS "$server_url/v1/database/starfield-catalog/schema?version=9" > "$starfield_tmp/catalog-v9.json"
+printf 'Canonical schema export keys: '
+python3 -c 'import json, sys; print(", ".join(json.load(open(sys.argv[1])).keys()))' "$starfield_tmp/catalog-v9.json"
+if [[ "${CI:-}" == true ]]; then
+  printf 'Hex GET /api/packages/starfield status: '
+  curl -sS -o /dev/null -w '%{http_code}\n' https://hex.pm/api/packages/starfield
+fi
 (cd examples/probe && STARFIELD_SERVER="$server_url" gleam run)

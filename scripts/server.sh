@@ -6,12 +6,18 @@ if ! command -v spacetime >/dev/null; then
   printf '%s\n' 'Install the SpacetimeDB CLI before running this script.' >&2
   exit 1
 fi
-spacetime version list | grep -Fq "$server_version" || spacetime version install "$server_version"
-spacetime_version() {
-  spacetime "+$server_version" "$@"
-}
-spacetime_version --version
-spacetime_version start --listen-addr 127.0.0.1:3456 --data-dir "$starfield_tmp/data" >"$starfield_tmp/server.log" 2>&1 &
+if [[ "${CI:-}" == true ]]; then
+  if ! spacetime version list | grep -Fq "$server_version"; then
+    spacetime version install "$server_version"
+  fi
+  spacetime version use "$server_version"
+fi
+if ! spacetime --version | grep -E " $server_version([[:space:]]|$)"; then
+  printf 'Activate SpacetimeDB %s before running the suite.
+' "$server_version" >&2
+  exit 1
+fi
+spacetime start --listen-addr 127.0.0.1:3456 --data-dir "$starfield_tmp/data" >"$starfield_tmp/server.log" 2>&1 &
 server_pid=$!
 for ((attempt = 0; attempt < 50; attempt++)); do
   if curl -fsS "$server_url/v1/ping" >/dev/null 2>&1; then
@@ -27,5 +33,5 @@ done
 publish_fixture() {
   local fixture="$1" name="$2"
   (cd "fixtures/$fixture" && npm install --no-audit --no-fund)
-  spacetime_version publish --server "$server_url" --anonymous --yes --module-path "fixtures/$fixture" "$name"
+  spacetime publish --server "$server_url" --anonymous --yes --module-path "fixtures/$fixture" "$name"
 }
