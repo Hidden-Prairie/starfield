@@ -14,7 +14,8 @@ pub fn main() {
       None,
       events,
     )
-  let assert Ok(_) = starfield.subscribe(client, ["SELECT * FROM sample"])
+  let assert Ok(sub) = starfield.subscribe(client, ["SELECT * FROM sample"])
+  await(events, fn(event) { event == starfield.SnapshotApplied(sub) }, 24)
   await(events, fn(event) { event == starfield.Ready }, 24)
   let assert Ok(empty) = starfield.view(client)
   let assert Ok([]) = telemetry.sample_rows(empty)

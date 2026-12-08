@@ -24,8 +24,8 @@ cd starfield
 (cd fixtures/catalog && npm install)
 spacetime publish --server http://127.0.0.1:3456 --anonymous --yes \
   --module-path fixtures/catalog starfield-catalog
-curl -fsS 'http://127.0.0.1:3456/v1/database/starfield-catalog/schema?version=9' \
-  > /tmp/starfield-catalog-schema.json
+spacetime describe --server http://127.0.0.1:3456 --anonymous --json \
+  starfield-catalog > /tmp/starfield-catalog-schema.json
 python3 priv/starfield_generate.py /tmp/starfield-catalog-schema.json examples/catalog/src
 (cd examples/catalog && gleam run)
 ```
@@ -77,9 +77,9 @@ Keep the event subject owned by the process that drives the session. To read cha
 | Identity, connection ID, UUID | `codec.Identity`, `String`, `String` | Canonical hexadecimal identifiers and hyphenated UUIDs. |
 | Timestamp, time duration | `codec.Timestamp`, `codec.Duration` | Signed 64-bit microseconds. Timestamps use the Unix epoch. |
 
-The generator takes the canonical V9 JSON projection served by the pinned database. The pinned CLI’s `spacetime describe --json` emits a V10 module description. Use the V9 schema endpoint in the quickstart for binding generation. Generation works offline with a saved schema. After a schema change, export again, regenerate into the same directory, and rebuild the consumer. The generator owns only `starfield_bindings.gleam`. It validates before atomically replacing the file, removes bindings for deleted definitions, and retains exact server identifiers.
+The generator accepts the V10 output of `spacetime describe --json` and the canonical V9 HTTP schema projection. Generation works offline with a saved schema. After a schema change, export again, regenerate into the same directory, and rebuild the consumer. The generator owns only `starfield_bindings.gleam`. It validates before atomically replacing the file, removes bindings for deleted definitions, and retains exact server identifiers.
 
-The first version supports persistent tables and reducer outcomes. Procedures, view and event-table bindings, typed reducer return values and error payloads, maps, anonymous product fields, and recursive types are outside the supported contract. Server rejection is surfaced as a typed outcome. Use a server origin with no URL path prefix.
+The first version supports persistent tables and reducer outcomes. Procedures, view and event-table bindings, typed reducer return values and error payloads, maps, anonymous product fields, submodules, and recursive types are outside the supported contract. Server rejection is surfaced as a typed outcome. Use a server origin with no URL path prefix.
 
 ## Reference and release checks
 

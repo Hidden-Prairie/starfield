@@ -201,6 +201,7 @@ fn uncertain_call(observer, observer_events) {
       events,
     )
   let assert Ok(sub) = starfield.subscribe(client, ["SELECT * FROM item"])
+  wait(events, fn(event) { event == starfield.SnapshotApplied(sub) }, 24)
   ready(events)
   let assert Ok(Nil) = marker("hold")
   let assert Ok(call) = catalog.call_increase_quantity(client, 4)

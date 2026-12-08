@@ -25,9 +25,8 @@ publish_fixture catalog starfield-catalog
 publish_fixture telemetry starfield-telemetry
 
 for fixture in catalog telemetry; do
-  curl -fsS "$server_url/v1/database/starfield-$fixture/schema?version=9" > "$starfield_tmp/$fixture.json"
+  spacetime describe --server "$server_url" --anonymous --json "starfield-$fixture" > "$starfield_tmp/$fixture.json"
 done
-spacetime describe --server "$server_url" --anonymous --json starfield-catalog > "$starfield_tmp/cli-catalog.json"
 
 consumer="$starfield_tmp/consumer"
 mkdir -p "$consumer/src" "$starfield_tmp/package"
@@ -60,6 +59,7 @@ proxy_pid=$!
 spacetime generate --lang typescript --module-path fixtures/catalog --out-dir "$reference" --yes
 ln -s "$root/fixtures/catalog/node_modules" "$starfield_tmp/node_modules"
 cp fixtures/catalog/reference.mjs "$starfield_tmp/reference.mjs"
+printf '%s\n' '{"type":"module"}' > "$starfield_tmp/package.json"
 npm exec --prefix fixtures/catalog -- tsx "$starfield_tmp/reference.mjs" \
   "$server_url" "$starfield_tmp/official-ready" "$starfield_tmp/done" >"$starfield_tmp/observer.log" 2>&1 &
 observer_pid=$!

@@ -62,7 +62,14 @@ view(Client) -> ask(Client, view).
 disconnect(Client) -> ask(Client, disconnect).
 reconnect(Client) -> ask(Client, reconnect).
 close(Client) -> ask(Client, close), nil.
-submit(Client, Name, Arguments) -> ask(Client, {submit, Name, Arguments}).
+submit(Client, Name, Arguments) ->
+    case is_process_alive(Client) of
+        false -> {error, closed};
+        true ->
+            try gen_server:call(Client, {submit, Name, Arguments}, 5000)
+            catch exit:_ -> {error, submission_unknown}
+            end
+    end.
 raw_rows(View, Table) -> maps:get(Table, View, []).
 raw_changes(Transaction, Table) -> maps:get(Table, Transaction, []).
 
@@ -446,4 +453,10 @@ terminate(_, #session{cache = Cache} = State) ->
 
 %% OTP diagnostics must not print credentials or transport messages.
 format_status(Status) ->
-    maps:without([message, log, reason, state], Status).
+    maps:map(fun
+        (state, _) -> redacted;
+        (message, _) -> redacted;
+        (log, _) -> [];
+        (reason, _) -> redacted;
+        (_, Value) -> Value
+    end, Status).

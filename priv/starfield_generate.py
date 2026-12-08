@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate one application-owned Gleam module from a SpacetimeDB V9 schema."""
+"""Generate one application-owned Gleam module from a SpacetimeDB schema."""
 import argparse
 from dataclasses import dataclass
 import json
@@ -64,6 +64,61 @@ def name_of(value, path):
     return value
 
 
+def normalize_schema(schema):
+    if not isinstance(schema, dict):
+        fail("schema", "expected an object")
+    if "typespace" in schema:
+        return schema
+
+    sections = {}
+    for index, section in enumerate(field_list(schema, "sections", "schema")):
+        tag, value = variant(section, f"schema section {index}")
+        if tag in sections:
+            fail("schema", f"duplicate section {tag}")
+        sections[tag] = value
+    if sections.get("Submodules"):
+        submodules = sections["Submodules"]
+        names = [item.get("namespace", "?") for item in submodules]
+        fail("schema", f"unsupported submodules {', '.join(names)}")
+    policy, _ = variant(sections.get("CaseConversionPolicy"), "schema case conversion policy")
+    if policy != "None":
+        fail("schema", "expected canonical CLI export from spacetime describe --json")
+
+    names = {"Table": {}, "Function": {}}
+    for entry in sections.get("ExplicitNames", {}).get("entries", []):
+        tag, mapping = variant(entry, "explicit name")
+        if tag in names:
+            names[tag][mapping["source_name"]] = mapping["canonical_name"]
+
+    tables = []
+    for entry in sections.get("Tables", []):
+        source = name_of(entry.get("source_name"), "table")
+        name = names["Table"].get(source, source)
+        if entry.get("is_event"):
+            fail(f"table {name}", "event tables are unsupported")
+        tables.append({**entry, "name": name})
+
+    reducers = []
+    for entry in sections.get("Reducers", []):
+        source = name_of(entry.get("source_name"), "reducer")
+        name = names["Function"].get(source, source)
+        visibility, _ = variant(entry.get("visibility"), f"reducer {name} visibility")
+        if visibility == "ClientCallable":
+            reducers.append({**entry, "name": name})
+
+    types = []
+    for entry in sections.get("Types", []):
+        source = entry["source_name"]
+        types.append({**entry, "name": {"scope": source["scope"], "name": source["source_name"]}})
+
+    return {
+        "typespace": sections.get("Typespace", {"types": []}),
+        "tables": tables,
+        "reducers": reducers,
+        "types": types,
+    }
+
+
 def quote(value):
     return json.dumps(value, ensure_ascii=False)
 
@@ -114,8 +169,7 @@ def unit(element):
 
 class Generator:
     def __init__(self, schema):
-        if not isinstance(schema, dict) or "typespace" not in schema:
-            fail("schema", "expected a V9 export (GET /v1/database/<database>/schema?version=9)")
+        schema = normalize_schema(schema)
         self.typespace = field_list(schema["typespace"], "types", "typespace")
         self.tables = field_list(schema, "tables", "schema")
         self.reducers = field_list(schema, "reducers", "schema")
@@ -339,13 +393,13 @@ def write_bindings(module, directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("schema", type=Path, help="saved SpacetimeDB V9 JSON schema")
+    parser.add_argument("schema", type=Path, help="saved SpacetimeDB CLI or V9 JSON schema")
     parser.add_argument("output_directory", type=Path, help="destination directory within the application's src")
     args = parser.parse_args()
     try:
         module = Generator(json.loads(args.schema.read_text(encoding="utf-8"))).generate()
         print(write_bindings(module, args.output_directory))
-    except (OSError, ValueError) as error:
+    except (OSError, ValueError, KeyError, TypeError) as error:
         parser.exit(1, f"starfield: {error}\n")
 
 

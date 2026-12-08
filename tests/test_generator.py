@@ -58,6 +58,28 @@ class GeneratorTests(unittest.TestCase):
             self.assertEqual(first, bindings.read_bytes())
             self.assertEqual(neighbor.read_text(), "my file")
 
+    def test_v10_explicit_names_and_private_reducers(self):
+        original = fixture()
+        schema = {"sections": [
+            {"CaseConversionPolicy": {"None": []}},
+            {"Typespace": original["typespace"]},
+            {"Tables": [{"source_name": "source_log", "product_type_ref": 0}]},
+            {"Reducers": [
+                {"source_name": "emitLog", "visibility": {"ClientCallable": []},
+                 "params": original["reducers"][0]["params"]},
+                {"source_name": "housekeeping", "visibility": {"Private": []},
+                 "params": {"elements": []}},
+            ]},
+            {"ExplicitNames": {"entries": [
+                {"Table": {"source_name": "source_log", "canonical_name": "public_log"}},
+                {"Function": {"source_name": "emitLog", "canonical_name": "write_log"}},
+            ]}},
+        ]}
+        out = CODEGEN.Generator(schema).generate()
+        self.assertIn('starfield.rows(view, "public_log",', out)
+        self.assertIn('starfield.submit(client, "write_log",', out)
+        self.assertNotIn("housekeeping", out)
+
     def test_recursion_is_reported(self):
         schema = fixture()
         schema["typespace"]["types"][0]["Product"]["elements"] = [field("next", {"Ref": 0})]
