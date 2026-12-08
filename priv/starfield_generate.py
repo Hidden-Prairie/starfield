@@ -119,6 +119,14 @@ class Generator:
         self.typespace = field_list(schema["typespace"], "types", "typespace")
         self.tables = field_list(schema, "tables", "schema")
         self.reducers = field_list(schema, "reducers", "schema")
+        self.named = {}
+        for entry in schema.get("types", []):
+            name = entry.get("name")
+            if isinstance(name, dict) and isinstance(name.get("name"), str):
+                scope = name.get("scope", [])
+                if all(isinstance(part, str) for part in scope):
+                    self.named[entry.get("ty")] = "_".join([*scope, name["name"]])
+        self.references = {}
         self.types = Names(("Int", "Nil", "Bool", "Float", "List", "Option", "Result", "String", "BitArray"))
         self.functions = Names(RESERVED)
         self.output = []
@@ -156,12 +164,16 @@ class Generator:
         tag, payload = variant(value, path)
         if tag == "Ref":
             target, stack = self.resolve(payload, path, stack)
-            return self.parse_type(target, hint, path, stack, force_record)
+            if force_record or payload not in self.named:
+                return self.parse_type(target, hint, path, stack, force_record)
+            if payload not in self.references:
+                self.references[payload] = self.parse_type(target, self.named[payload], path, stack)
+            return self.references[payload]
         if tag in SCALARS:
             name, builder = SCALARS[tag]
             return Type(name, f"codec.{builder}()")
         if tag == "Array":
-            if payload == {"U8": []} or payload == {"U8": {}}:
+            if isinstance(payload, dict) and tuple(payload) == ("U8",):
                 return Type("BitArray", "codec.bytes()")
             inner = self.parse_type(payload, f"{hint}_element", f"{path}[]", stack)
             return Type(f"List({inner.name})", f"codec.array({inner.codec})")

@@ -45,3 +45,12 @@ export const removeItem = catalog.reducer(
   { id: t.u32() },
   ({ db }, { id }) => { db.item.id.delete(id); },
 );
+
+export const increaseQuantity = catalog.reducer(
+  { id: t.u32() },
+  ({ db }, { id }) => {
+    const row = db.item.id.find(id);
+    if (!row) throw new SenderError('Unknown item');
+    db.item.id.update({ ...row, quantity: row.quantity + 1 });
+  },
+);

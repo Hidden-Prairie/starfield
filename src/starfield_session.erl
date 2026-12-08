@@ -182,7 +182,7 @@ unsubscribe_request({subscription, Owner, Id}, State) when Owner =:= self() ->
                         [{request_id, Request}, {send_dropped_rows, true}])
                 end) of
                     ok ->
-                        timer(Current#session.generation, {subscription, Id}),
+                        timer(Current#session.generation, {subscription, Id, removing}),
                         { {ok, nil}, update_subscription(Id, {removing, Queries}, Current#session{ready = false}) };
                     error ->
                         {{error, connection_unavailable}, offline(transport_lost, Current)}
@@ -241,7 +241,7 @@ send_subscription(Id, Queries, State) ->
     case send_frame(fun() ->
         ?CONNECTION:subscribe(State#session.transport, Queries, [{request_id, Id}, {query_set_id, Id}])
     end) of
-        ok -> timer(State#session.generation, {subscription, Id}), ok;
+        ok -> timer(State#session.generation, {subscription, Id, waiting}), ok;
         error -> error
     end.
 
@@ -256,9 +256,9 @@ handle_info({'DOWN', Monitor, process, Pid, _}, #session{relay = {Pid, Monitor}}
     {noreply, offline(transport_lost, State)};
 handle_info({deadline, Gen, connect}, #session{generation = Gen, status = connecting} = State) ->
     {noreply, offline(timed_out, State)};
-handle_info({deadline, Gen, {subscription, Id}}, #session{generation = Gen} = State) ->
+handle_info({deadline, Gen, {subscription, Id, Phase}}, #session{generation = Gen} = State) ->
     case maps:get(Id, State#session.subscriptions, undefined) of
-        {Phase, _} when Phase =/= active -> {noreply, offline(timed_out, State)};
+        {Phase, _} -> {noreply, offline(timed_out, State)};
         _ -> {noreply, State}
     end;
 handle_info({deadline, Gen, {call, Id}}, #session{generation = Gen} = State) ->

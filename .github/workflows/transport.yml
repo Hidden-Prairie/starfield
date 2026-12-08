@@ -27,3 +27,13 @@ jobs:
           test -n "$rebar"
           echo "$(dirname "$rebar")" >> "$GITHUB_PATH"
       - run: bash scripts/probe.sh
+      - name: Format, build and assemble
+        run: |
+          gleam format src examples tests
+          git diff > /tmp/starfield-format.patch
+          echo "STARFIELD_FORMAT_PATCH $(base64 -w0 /tmp/starfield-format.patch)"
+          gleam check
+          gleam docs build
+          gleam export hex-tarball
+          bash scripts/check-archive.sh
+      - run: bash scripts/live.sh
