@@ -76,15 +76,13 @@ mv "$consumer/src/starfield_bindings.gleam" "$consumer/src/catalog_bindings.glea
 generate telemetry
 mv "$consumer/src/starfield_bindings.gleam" "$consumer/src/telemetry_bindings.gleam"
 cp tests/catalog_live.gleam tests/starfield_test_ffi.erl "$consumer/src/"
-if [[ -f tests/telemetry_live.gleam ]]; then
-  cp tests/telemetry_live.gleam "$consumer/src/"
-fi
+cp tests/telemetry_live.gleam "$consumer/src/"
 (
   cd "$consumer"
   export STARFIELD_TEST_CONTROL="$starfield_tmp"
   gleam build
   gleam run -m catalog_live
-  if [[ -f src/telemetry_live.gleam ]]; then gleam run -m telemetry_live; fi
+  gleam run -m telemetry_live
 )
 touch "$starfield_tmp/done"
 wait "$observer_pid"

@@ -2,6 +2,10 @@
 # Source this file from the repository root. The caller owns the EXIT trap.
 server_version=2.17.0
 server_url=http://127.0.0.1:3456
+if ! command -v spacetime >/dev/null && [[ "${CI:-}" == true ]]; then
+  curl --fail --silent --show-error https://install.spacetimedb.com | sh -s -- --yes
+  export PATH="$HOME/.local/bin:$PATH"
+fi
 if ! command -v spacetime >/dev/null; then
   printf '%s\n' 'Install the SpacetimeDB CLI before running this script.' >&2
   exit 1

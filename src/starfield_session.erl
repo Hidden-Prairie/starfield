@@ -22,12 +22,6 @@ start(Server, Database, Token, Emit) ->
             case gen_server:start(?MODULE, {Url, Database, Secret, Emit}, [{timeout, 15000}]) of
                 {ok, _} = Client -> Client;
                 {error, schema_unavailable} -> {error, schema_unavailable};
-                {error, {Reason, Stack}} when is_list(Stack) ->
-                    io:format(standard_error, "Starfield startup ~p ~p~n",
-                        [if is_atom(Reason) -> Reason; true -> unknown end,
-                         [{M, F, case A of L when is_list(L) -> length(L); _ -> A end}
-                          || {M, F, A, _} <- Stack]]),
-                    {error, connection_unavailable};
                 {error, _} -> {error, connection_unavailable}
             end;
         error -> {error, invalid_config}
@@ -53,7 +47,9 @@ settings(Server, Database, Token) ->
                 nomatch = binary:match(Value, [<<"\r">>, <<"\n">>]),
                 Value
         end,
-        {ok, uri_string:recompose(maps:remove(path, Parsed#{scheme := HTTPScheme})), Secret}
+        Url = uri_string:recompose(Parsed#{scheme := HTTPScheme, path => <<>>}),
+        true = is_binary(Url),
+        {ok, Url, Secret}
     catch _:_ -> error
     end.
 

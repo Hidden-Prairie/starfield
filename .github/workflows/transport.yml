@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  transport:
+  verification:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -26,7 +26,6 @@ jobs:
           rebar=$(find "$HOME/.mix" -type f -name rebar3 -print -quit)
           test -n "$rebar"
           echo "$(dirname "$rebar")" >> "$GITHUB_PATH"
-      - run: bash scripts/probe.sh
       - name: Format, build and assemble
         run: |
           gleam format src test examples tests

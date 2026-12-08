@@ -8,7 +8,12 @@ pub fn main() {
   let assert Error(starfield.InvalidConfig) =
     starfield.connect("example.test", "catalog", None, events)
   let assert Error(starfield.InvalidConfig) =
-    starfield.connect("https://example.test?token=secret", "catalog", None, events)
+    starfield.connect(
+      "https://example.test?token=secret",
+      "catalog",
+      None,
+      events,
+    )
   let assert Error(starfield.InvalidConfig) =
     starfield.connect("https://example.test", "catalog/test", None, events)
   let assert Nil = check_integer_boundaries()
