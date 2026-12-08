@@ -8,6 +8,7 @@ observer_pid=
 proxy_pid=
 reference="$starfield_tmp/generated_reference"
 cleanup() {
+  local status=$?
   for child in "$observer_pid" "$proxy_pid" "$server_pid"; do
     if [[ -n "$child" ]]; then
       kill "$child" 2>/dev/null || true
@@ -16,6 +17,9 @@ cleanup() {
   done
   if [[ -f "$starfield_tmp/observer.log" ]]; then
     cat "$starfield_tmp/observer.log"
+  fi
+  if ((status != 0)) && [[ -f "$starfield_tmp/server.log" ]]; then
+    tail -n 40 "$starfield_tmp/server.log" >&2
   fi
   rm -rf "$starfield_tmp"
 }
@@ -60,8 +64,10 @@ spacetime generate --lang typescript --module-path fixtures/catalog --out-dir "$
 ln -s "$root/fixtures/catalog/node_modules" "$starfield_tmp/node_modules"
 cp fixtures/catalog/reference.mjs "$starfield_tmp/reference.mjs"
 printf '%s\n' '{"type":"module"}' > "$starfield_tmp/package.json"
-npm exec --prefix fixtures/catalog -- tsx "$starfield_tmp/reference.mjs" \
-  "$server_url" "$starfield_tmp/official-ready" "$starfield_tmp/done" >"$starfield_tmp/observer.log" 2>&1 &
+(
+  cd "$starfield_tmp"
+  exec node --import tsx reference.mjs "$server_url" "$starfield_tmp/official-ready" "$starfield_tmp/done"
+) >"$starfield_tmp/observer.log" 2>&1 &
 observer_pid=$!
 for ((attempt = 0; attempt < 100; attempt++)); do
   if [[ -f "$starfield_tmp/official-ready" && -f "$starfield_tmp/proxy-ready" ]]; then break; fi

@@ -22,6 +22,10 @@ if ! grep -Fq "$server_version" <<<"$cli_version"; then
   printf 'Activate SpacetimeDB %s before running the suite.\n' "$server_version" >&2
   exit 1
 fi
+if curl -fsS --max-time 1 "$server_url/v1/ping" >/dev/null 2>&1; then
+  printf '%s\n' 'Port 3456 already has a running SpacetimeDB server. Stop it before running the isolated suite.' >&2
+  exit 1
+fi
 spacetime start --listen-addr 127.0.0.1:3456 --data-dir "$starfield_tmp/data" >"$starfield_tmp/server.log" 2>&1 &
 server_pid=$!
 for ((attempt = 0; attempt < 50; attempt++)); do

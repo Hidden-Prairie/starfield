@@ -32,7 +32,7 @@ settings(Server, Database, Token) ->
         #{scheme := Scheme, host := Host} = Parsed = uri_string:parse(Server),
         true = byte_size(Host) > 0,
         true = lists:all(fun(K) -> not maps:is_key(K, Parsed) end, [query, fragment, userinfo]),
-        true = re:run(Database, <<"^[A-Za-z0-9_-]+$">>, [{capture, none}]) =:= match,
+        true = re:run(Database, <<"\\A[A-Za-z0-9_-]+\\z">>, [{capture, none}]) =:= match,
         HTTPScheme = case Scheme of
             <<"http">> -> <<"http">>;
             <<"ws">> -> <<"http">>;

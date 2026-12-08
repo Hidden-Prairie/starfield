@@ -77,7 +77,7 @@ Keep the event subject owned by the process that drives the session. To read cha
 | Identity, connection ID, UUID | `codec.Identity`, `String`, `String` | Canonical hexadecimal identifiers and hyphenated UUIDs. |
 | Timestamp, time duration | `codec.Timestamp`, `codec.Duration` | Signed 64-bit microseconds. Timestamps use the Unix epoch. |
 
-The generator accepts the V10 output of `spacetime describe --json` and the canonical V9 HTTP schema projection. Generation works offline with a saved schema. After a schema change, export again, regenerate into the same directory, and rebuild the consumer. The generator owns only `starfield_bindings.gleam`. It validates before atomically replacing the file, removes bindings for deleted definitions, and retains exact server identifiers.
+The generator accepts the V10 output of `spacetime describe --json` and the canonical V9 HTTP schema projection. Generation works offline with a saved schema. After a schema change, export again, regenerate into the same directory, and rebuild the consumer. Open a new session after deploying an incompatible schema. The generator owns only `starfield_bindings.gleam`. It validates before atomically replacing the file, removes bindings for deleted definitions, and retains exact server identifiers.
 
 The first version supports persistent tables and reducer outcomes. Procedures, view and event-table bindings, typed reducer return values and error payloads, maps, anonymous product fields, submodules, and recursive types are outside the supported contract. Server rejection is surfaced as a typed outcome. Use a server origin with no URL path prefix.
 

@@ -22,8 +22,8 @@ pub fn main() {
 
   let max_u256 =
     0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff
-  let min_i256 = -0
-  x8000000000000000000000000000000000000000000000000000000000000000
+  let max_i256 = max_u256 / 2
+  let min_i256 = 0 - max_i256 - 1
   let payload = <<0, 128, 255>>
   let details =
     telemetry.Details(
