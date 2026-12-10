@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="440" viewBox="0 0 620 440" fill="none">
+  <defs>
+    <radialGradient id="atmosphere" gradientUnits="userSpaceOnUse" cx="316" cy="214" r="248" gradientTransform="translate(0 33) scale(1 .85)">
+      <stop stop-color="#503179" stop-opacity=".46"/>
+      <stop offset=".55" stop-color="#291a4f" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#12101d" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="globe" cx=".36" cy=".28" r=".72">
+      <stop stop-color="#6542a2"/>
+      <stop offset=".53" stop-color="#332453"/>
+      <stop offset="1" stop-color="#151222"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="220" y1="103" x2="410" y2="330" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#dcc1ff"/>
+      <stop offset=".54" stop-color="#9b70e2"/>
+      <stop offset="1" stop-color="#64498c" stop-opacity=".2"/>
+    </linearGradient>
+    <linearGradient id="path" x1="66" y1="303" x2="562" y2="136" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#946bdd" stop-opacity=".2"/>
+      <stop offset=".4" stop-color="#ae83fa"/>
+      <stop offset=".72" stop-color="#f2acec"/>
+      <stop offset="1" stop-color="#f2acec" stop-opacity=".25"/>
+    </linearGradient>
+    <clipPath id="surface"><circle cx="312" cy="213" r="108"/></clipPath>
+    <pattern id="grid" width="31" height="31" patternUnits="userSpaceOnUse">
+      <path d="M31 0H0V31" stroke="#8a73ad" stroke-opacity=".13"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h1v1H0z" fill="#eee1ff" opacity=".32"/>
+    </pattern>
+    <path id="cross" d="M-4 0H4M0-4V4"/>
+    <path id="spark" d="M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z"/>
+  </defs>
+
+  <path d="M0 0h620v440H0z" fill="#110f1b"/>
+  <path d="M0 0h620v440H0z" fill="url(#grid)"/>
+  <path d="M0 0h620v440H0z" fill="url(#atmosphere)"/>
+  <g stroke="#9e86c0" stroke-opacity=".35" stroke-width=".75">
+    <path d="M14 29V14h15m562 0h15v15M14 411v15h15m562 0h15v-15"/>
+    <path d="M312 70V357M117 213h391" stroke-dasharray="2 5"/>
+    <use href="#cross" x="89" y="103"/><use href="#cross" x="111" y="343"/>
+    <use href="#cross" x="523" y="97"/><use href="#cross" x="511" y="351"/>
+    <use href="#cross" x="313" y="388"/><use href="#cross" x="313" y="51"/>
+  </g>
+  <g fill="#d5c3fc">
+    <path opacity=".30" d="M65 136h2v2h-2zm15 110h1v1h-1zm48-105h1v1h-1zm12-66h2v2h-2zm17 232h1v1h-1zm16 78h2v2h-2zm21-282h2v2h-2zm25-42h1v1h-1zm49 309h1v1h-1zm66-302h1v1h-1zm39 311h2v2h-2zm29-300h1v1h-1zm41 246h1v1h-1zm40-245h1v1h-1zm16 228h2v2h-2zm48 37h1v1h-1zm9-156h2v2h-2zm17 81h1v1h-1zm-21-148h1v1h-1z"/>
+    <path opacity=".66" d="M99 195h2v2h-2zm53-76h2v2h-2zm40 219h2v2h-2zm50-266h2v2h-2zm135 280h2v2h-2zm80-52h2v2h-2zm17-185h2v2h-2zm67 129h2v2h-2z"/>
+    <use href="#spark" transform="translate(158 192) scale(.47)" opacity=".72"/>
+    <use href="#spark" transform="translate(443 89) scale(.57)" opacity=".72"/>
+    <use href="#spark" transform="translate(469 322) scale(.43)" opacity=".65"/>
+    <use href="#spark" transform="translate(209 379) scale(.32)" opacity=".65"/>
+  </g>
+
+  <g transform="rotate(-19 312 213)">
+    <ellipse cx="312" cy="213" rx="252" ry="91" stroke="#bea3f3" stroke-opacity=".24" stroke-dasharray="2 5"/>
+    <ellipse cx="312" cy="213" rx="226" ry="63" stroke="#a27bd8" stroke-opacity=".62"/>
+    <ellipse cx="312" cy="213" rx="250" ry="77" stroke="#6b5293" stroke-opacity=".4"/>
+  </g>
+  <circle cx="312" cy="213" r="128" stroke="#9477c2" stroke-opacity=".22" stroke-dasharray="1 4"/>
+  <circle cx="312" cy="213" r="117" stroke="#cdb9f8" stroke-opacity=".16"/>
+  <circle cx="312" cy="213" r="108" fill="url(#globe)"/>
+  <g clip-path="url(#surface)" transform="rotate(-19 312 213)">
+    <circle cx="312" cy="213" r="108" fill="url(#dots)" opacity=".28"/>
+    <g stroke="#b995ff" stroke-opacity=".43" stroke-width=".8">
+      <ellipse cx="312" cy="213" rx="81" ry="108"/>
+      <ellipse cx="312" cy="213" rx="50" ry="108"/>
+      <ellipse cx="312" cy="213" rx="21" ry="108"/>
+      <path d="M204 213h216M210 175q102 35 204 0m-184-35q82 33 164 0m-135-22q53 15 106 0M210 251q102-35 204 0m-184 35q82-33 164 0m-135 22q53-15 106 0"/>
+    </g>
+  </g>
+  <circle cx="312" cy="213" r="108" stroke="url(#rim)" stroke-width="1.4"/>
+  <g transform="rotate(-19 312 213)">
+    <path d="M86 213a226 63 0 0 0 452 0" stroke="url(#path)" stroke-width="2"/>
+    <path d="M62 213a250 77 0 0 0 500 0" stroke="#ac89ec" stroke-opacity=".36"/>
+  </g>
+  <g stroke-width="1">
+    <path d="M179 139l-21-19h-38" stroke="#b48aef"/>
+    <circle cx="179" cy="139" r="7" stroke="#b48aef" stroke-opacity=".55"/>
+    <circle cx="179" cy="139" r="3" fill="#caaaFF"/>
+    <path d="M262 282l-30 29h-58" stroke="#a685da"/>
+    <circle cx="262" cy="282" r="8" stroke="#b394e6" stroke-opacity=".75"/>
+    <circle cx="262" cy="282" r="3" fill="#d4bdff"/>
+    <path d="M478 195l24 20h40" stroke="#eeb3df"/>
+    <circle cx="478" cy="195" r="12" fill="#d591ea" opacity=".16"/>
+    <use href="#spark" transform="translate(478 195)" fill="#ffbbed"/>
+  </g>
+  <g fill="#d4c3ef" font-family="ui-monospace,monospace" font-size="12" letter-spacing="1.5">
+    <text x="119" y="112" text-anchor="end">SCHEMA</text>
+    <text x="170" y="315" text-anchor="end">ROWS</text>
+    <text x="548" y="219" fill="#f0b4e1">CALL</text>
+    <text x="31" y="403" fill="#a38daf" font-size="10">TRACE / 001</text>
+    <text x="589" y="403" fill="#a38daf" font-size="10" text-anchor="end">λ  27.8°</text>
+  </g>
+</svg>

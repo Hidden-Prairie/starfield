@@ -4,6 +4,8 @@
 
 Starfield is an unofficial SpacetimeDB client for Gleam on the Erlang VM. Generate typed bindings from a database schema, subscribe to rows, read a consistent local view, and call reducers with compiler-checked arguments.
 
+See [the Lustre landing page project](site/) to preview Starfield and try an interactive simulation of the Catalog example.
+
 ## Quickstart
 
 The example uses SpacetimeDB Standalone and CLI **2.17.0**, Gleam **1.14.0**, Erlang/OTP **28.5**, Elixir and Mix **1.19.5**, and Rebar3 on your `PATH`. Use Python 3.10+ for binding generation. The fixture requires Node.js 22 and npm. Initialize the build tools with `mix local.hex --force` and `mix local.rebar --force` if needed. Make the installed Rebar3 executable available on `PATH`.

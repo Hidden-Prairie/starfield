@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <style>g{display:none}g:target{display:inline}</style>
+  </defs>
+  <g id="schema" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 5 3 12l5 7m8-14 5 7-5 7m-2-15-4 16"/>
+  </g>
+  <g id="rows" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>
+  </g>
+  <g id="reducers" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m13 3-9 11h7l-1 7 10-12h-7l1-6Z"/>
+  </g>
+</svg>

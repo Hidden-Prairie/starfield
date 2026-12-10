@@ -5,6 +5,8 @@
 **/__pycache__/
 *.beam
 /manifest.toml
+/site/.lustre/
+/site/dist/
 /examples/*/manifest.toml
 /examples/*/src/starfield_bindings.gleam
 /examples/*/module/dist/

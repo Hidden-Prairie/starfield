@@ -9,7 +9,7 @@ tar -xOf "$archive" contents.tar.gz | tar -tzf - | tee "$listing"
 for expected in LICENSE README.md gleam.toml priv/starfield_generate.py src/starfield.gleam src/starfield_session.erl; do
   grep -Fxq "$expected" "$listing"
 done
-if grep -Eq '^(fixtures|examples|tests|\.starfield-examples)/|__pycache__|node_modules|generated_reference' "$listing"; then
+if grep -Eq '^(fixtures|examples|site|tests|\.starfield-examples)/|__pycache__|node_modules|generated_reference' "$listing"; then
   printf '%s\n' 'Unexpected test, build, or third-party content in the release archive.' >&2
   exit 1
 fi

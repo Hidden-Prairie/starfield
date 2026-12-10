@@ -1,0 +1,27 @@
+name = "starfield_site"
+version = "0.1.0"
+target = "javascript"
+gleam = ">= 1.14.0 and < 2.0.0"
+
+[tools.lustre.build]
+minify = true
+no_tailwind = true
+
+[tools.lustre.html]
+title = "Starfield — Real-time data. Gleam types."
+stylesheets = [{ href = "./site.css" }]
+links = [{ rel = "icon", href = "./starfield-icon.webp", type = "image/webp" }]
+meta = [
+  { name = "description", content = "Starfield is an unofficial SpacetimeDB client for Gleam on the BEAM. Generate bindings, subscribe to data, and call typed reducers." },
+  { property = "og:title", content = "Starfield — Real-time data. Gleam types." },
+  { property = "og:description", content = "An unofficial SpacetimeDB client for Gleam on the BEAM." },
+  { name = "theme-color", content = "#100f18" },
+]
+body = '<div id="app"></div><noscript>Starfield is an unofficial SpacetimeDB client for Gleam on the BEAM. <a href="https://github.com/paul-HPA/starfield#quickstart">Read the quickstart on GitHub.</a></noscript>'
+
+[dependencies]
+gleam_stdlib = ">= 1.3.1 and < 2.0.0"
+lustre = ">= 5.8.0 and < 6.0.0"
+
+[dev-dependencies]
+lustre_dev_tools = ">= 2.4.0 and < 3.0.0"
