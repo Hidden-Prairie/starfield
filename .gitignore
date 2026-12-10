@@ -1,5 +1,13 @@
 /build/
+/.starfield-examples/
 **/build/
 **/node_modules/
 **/__pycache__/
 *.beam
+/manifest.toml
+/examples/*/manifest.toml
+/examples/*/src/starfield_bindings.gleam
+/examples/*/module/dist/
+/examples/*/module/package-lock.json
+/fixtures/*/dist/
+/fixtures/*/package-lock.json

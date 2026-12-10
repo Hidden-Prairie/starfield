@@ -53,7 +53,8 @@ generate() {
 }
 generate catalog
 cp examples/catalog/src/starfield_catalog.gleam "$consumer/src/"
-(cd "$consumer" && gleam run -m starfield_catalog)
+(cd "$consumer" && gleam run -m starfield_catalog) | tee "$starfield_tmp/quickstart.log"
+grep -Fxq 'Paper quantity 10 → 14' "$starfield_tmp/quickstart.log"
 
 # Restore the initial state so the official observer sees the documented fixture.
 spacetime call --server "$server_url" --anonymous starfield-catalog assign_quantity 1 10
@@ -108,3 +109,11 @@ fi
 grep -q 'Type mismatch' "$starfield_tmp/wrong.log"
 grep -q '"wrong type"' "$starfield_tmp/wrong.log"
 printf '%s\n' 'Incorrect reducer argument rejected by the Gleam compiler'
+
+export STARFIELD_SERVER="$server_url"
+export STARFIELD_EXAMPLE_CONFIG="$starfield_tmp/example-cli.toml"
+for example in stockroom_transfer backstage_cue_board cold_chain_monitor starcatchers; do
+  bash scripts/example.sh "$example"
+  (cd "examples/$example" && gleam build)
+done
+python3 tests/examples_live.py "$starfield_tmp"

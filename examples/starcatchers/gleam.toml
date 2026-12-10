@@ -1,0 +1,8 @@
+name = "starcatchers"
+target = "erlang"
+
+[dependencies]
+gleam_stdlib = ">= 1.0.0 and < 2.0.0"
+gleam_erlang = ">= 1.3.0 and < 2.0.0"
+starfield = { path = "../.." }
+starfield_demo = { path = "../support" }
