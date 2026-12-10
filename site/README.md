@@ -16,7 +16,9 @@ To check or build the page from `site/`:
 ```sh
 gleam format --check src
 gleam check
-gleam run -m lustre/dev build
+bash build.sh
 ```
 
-Serve `site/dist/` as the web root on any static host. To preview the production build locally from `site/`, run `python3 -m http.server --bind 127.0.0.1 --directory dist 8000` and open <http://localhost:8000>.
+Serve `site/dist/` on any static host, including under a project path such as `/starfield/`. To preview the production build locally from `site/`, run `python3 -m http.server --bind 127.0.0.1 --directory dist 8000` and open <http://localhost:8000>.
+
+For GitHub Pages, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. The [Pages workflow](../.github/workflows/pages.yml) builds and uploads `site/dist/` when the site changes on `main`. You can also run it manually from the **Actions** tab on `main`. The generated `dist/` directory stays out of Git.
