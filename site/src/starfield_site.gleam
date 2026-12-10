@@ -8,6 +8,8 @@ import lustre/event
 
 const repository = "https://github.com/paul-HPA/starfield"
 
+const docs = "./docs/index.html"
+
 const catalog_example = "https://github.com/paul-HPA/starfield/blob/main/examples/catalog/src/starfield_catalog.gleam"
 
 const clone_command = "git clone https://github.com/paul-HPA/starfield.git"
@@ -23,7 +25,7 @@ type CopyState {
 }
 
 type Model {
-  Model(quantity: Int, commits: Int, copy: CopyState)
+  Model(quantity: Int, commits: Int, copy: CopyState, motion_paused: Bool)
 }
 
 type Msg {
@@ -31,6 +33,7 @@ type Msg {
   ResetDemo
   CopyCommand
   CommandCopied(Bool)
+  ToggleAtlasMotion
 }
 
 @external(javascript, "./clipboard.mjs", "copy")
@@ -43,7 +46,7 @@ pub fn main() -> Nil {
 }
 
 fn init(_flags: Nil) -> #(Model, effect.Effect(Msg)) {
-  #(Model(initial_quantity, 0, CopyIdle), effect.none())
+  #(Model(initial_quantity, 0, CopyIdle, False), effect.none())
 }
 
 fn update(model: Model, msg: Msg) -> #(Model, effect.Effect(Msg)) {
@@ -75,6 +78,10 @@ fn update(model: Model, msg: Msg) -> #(Model, effect.Effect(Msg)) {
       }),
       effect.none(),
     )
+    ToggleAtlasMotion -> #(
+      Model(..model, motion_paused: !model.motion_paused),
+      effect.none(),
+    )
   }
 }
 
@@ -83,7 +90,7 @@ fn view(model: Model) -> Element(Msg) {
     h.a([a.class("skip-link"), a.href("#content")], [h.text("Skip to content")]),
     header(),
     h.main([a.id("content"), a.tabindex(-1)], [
-      hero(),
+      hero(model.motion_paused),
       features(),
       example(model),
       quickstart(model.copy),
@@ -100,6 +107,7 @@ fn header() -> Element(msg) {
         h.a([a.href("#features")], [h.text("Features")]),
         h.a([a.href("#example")], [h.text("Example")]),
         h.a([a.href("#quickstart")], [h.text("Quickstart")]),
+        h.a([a.href(docs)], [h.text("Docs")]),
       ]),
       h.a(
         [
@@ -122,7 +130,16 @@ fn brand() -> Element(msg) {
   ])
 }
 
-fn hero() -> Element(msg) {
+fn hero(motion_paused: Bool) -> Element(Msg) {
+  let still_orbit = "./orbit-still.svg"
+  let orbit_src = case motion_paused {
+    True -> still_orbit
+    False -> "./orbit.svg"
+  }
+  let motion_label = case motion_paused {
+    True -> "Play motion"
+    False -> "Pause motion"
+  }
   h.section([a.class("wrap hero"), a.aria_labelledby("hero-title")], [
     h.div([a.class("hero-copy")], [
       h.p([a.class("eyebrow hero-tag")], [
@@ -161,14 +178,24 @@ fn hero() -> Element(msg) {
           h.text("STAR ATLAS"),
           h.span([], [h.text("SF–01")]),
         ]),
-        h.img([a.src("./orbit.svg"), a.alt(""), a.width(620), a.height(440)]),
+        h.picture([], [
+          h.source([
+            a.media("(prefers-reduced-motion: reduce)"),
+            a.srcset(still_orbit),
+          ]),
+          h.img([a.src(orbit_src), a.alt(""), a.width(620), a.height(440)]),
+        ]),
       ]),
       h.figcaption([a.class("eyebrow atlas-caption")], [
         h.span([], [h.text("Fig. 01 / Data in orbit")]),
-        h.span([a.class("atlas-legend"), a.aria_hidden(True)], [
-          glyph("✦"),
-          h.text("Schema · Rows · Reducers"),
-        ]),
+        h.button(
+          [
+            a.class("atlas-motion"),
+            a.type_("button"),
+            event.on_click(ToggleAtlasMotion),
+          ],
+          [h.text(motion_label)],
+        ),
       ]),
     ]),
   ])
@@ -404,7 +431,7 @@ fn quickstart(copy: CopyState) -> Element(Msg) {
             h.a(
               [
                 a.class("button button-primary"),
-                a.href(repository <> "#quickstart"),
+                a.href(docs <> "#quickstart"),
               ],
               [h.text("Full quickstart"), glyph("↗")],
             ),

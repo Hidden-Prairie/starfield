@@ -77,9 +77,9 @@ main:focus { outline: none; }
 .atlas-canvas { position: relative; }
 .atlas-canvas img { height: auto; width: 100%; }
 .atlas-heading { position: absolute; inset: 6.4% 5.5% auto; display: flex; justify-content: space-between; color: #c7b1dd; font: 500 clamp(.55rem, 1vw, .72rem)/1 var(--mono); letter-spacing: .14em; }
-.atlas-caption { display: flex; justify-content: space-between; align-items: center; gap: .75rem; padding: .82rem .95rem; border-top: 1px solid var(--border); color: var(--muted); background: var(--surface); font-size: .64rem; }
-.atlas-legend { display: inline-flex; align-items: center; gap: .42rem; color: var(--subtle); }
-.atlas-legend .glyph { color: var(--pink); }
+.atlas-caption { display: flex; justify-content: space-between; align-items: center; gap: .65rem; min-height: 2.65rem; padding: .4rem .85rem; border-top: 1px solid var(--border); color: var(--muted); background: var(--surface); font-size: .64rem; }
+.atlas-motion { flex: none; min-height: 1.55rem; padding: .18rem .42rem; border: 1px solid var(--border); border-radius: .3rem; background: transparent; color: var(--muted); cursor: pointer; font: .66rem/1.2 var(--mono); }
+.atlas-motion:hover { border-color: var(--accent); color: var(--text); }
 
 .feature-band { border-block: 1px solid var(--border); background: #14111d; scroll-margin-top: 1rem; }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
@@ -136,7 +136,6 @@ pre code { font: inherit; }
 
 @media (max-width: 850px) {
   .hero { gap: 1.5rem; }
-  .atlas-legend { display: none; }
   .feature { padding-inline: 1rem; }
 }
 
@@ -162,6 +161,7 @@ pre code { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .button { transition: none; }
+  .atlas-motion { display: none; }
 }
 
 @media (forced-colors: active) {

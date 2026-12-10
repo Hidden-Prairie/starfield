@@ -1,4 +1,8 @@
 //// Combinators used by generated bindings. Raw rows stay inside the BEAM adapter.
+////
+//// Application code usually consumes the row types and reducer functions in
+//// `starfield_bindings` directly. This module documents the special field types
+//// and the errors returned by generated row and change accessors.
 
 import gleam/list
 import gleam/option.{type Option, None, Some}
@@ -19,14 +23,21 @@ pub type Duration {
   Duration(Int)
 }
 
+/// The received value does not match what a generated or custom codec expects.
 pub type DecodeError {
+  /// A value had an unexpected representation.
   WrongType
+  /// A product did not contain the named field.
   MissingField(String)
+  /// A sum used a variant name the codec does not recognize.
   UnknownVariant(String)
 }
 
+/// An opaque received value from the BEAM adapter.
 pub type Raw
 
+/// A value prepared for reducer submission. The live schema supplies wire types
+/// and bounds, which are validated before the call is sent.
 pub type Value {
   Integer(Int)
   Boolean(Bool)
@@ -40,6 +51,7 @@ pub type Value {
   Sum(String, Value)
 }
 
+/// Reads a raw value as `a` and encodes `a` for reducer arguments.
 pub opaque type Codec(a) {
   Codec(read: fn(Raw) -> Result(a, DecodeError), write: fn(a) -> Value)
 }
@@ -72,6 +84,7 @@ pub fn boolean() -> Codec(Bool) {
   Codec(read_bool, Boolean)
 }
 
+/// Encodes a finite float using 32-bit wire precision.
 pub fn float32() -> Codec(Float) {
   Codec(read_float, Float32)
 }
@@ -84,6 +97,7 @@ pub fn text() -> Codec(String) {
   Codec(read_binary, Text)
 }
 
+/// Decodes bytes and encodes byte-aligned bit arrays for submission.
 pub fn bytes() -> Codec(BitArray) {
   Codec(read_bytes, Bytes)
 }

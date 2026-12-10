@@ -6,6 +6,16 @@ repository = { type = "github", user = "paul-hpa", repo = "starfield" }
 target = "erlang"
 gleam = ">= 1.14.0 and < 2.0.0"
 
+links = [
+  { title = "Starfield website", href = "https://paul-hpa.github.io/starfield/" },
+  { title = "Runnable examples", href = "https://github.com/paul-hpa/starfield/tree/main/examples" },
+]
+
+[[documentation.pages]]
+title = "Use cases"
+path = "use-cases.html"
+source = "priv/docs/use-cases.md"
+
 [dependencies]
 gleam_stdlib = ">= 0.44.0 and < 2.0.0"
 spacetimedbex = "== 0.2.1"

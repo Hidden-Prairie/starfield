@@ -6,6 +6,8 @@
 *.beam
 /manifest.toml
 /site/.lustre/
+/site/assets/docs/
+/site/assets/orbit-still.svg
 /site/dist/
 /examples/*/manifest.toml
 /examples/*/src/starfield_bindings.gleam

@@ -4,7 +4,9 @@
 
 Starfield is an unofficial SpacetimeDB client for Gleam on the Erlang VM. Generate typed bindings from a database schema, subscribe to rows, read a consistent local view, and call reducers with compiler-checked arguments.
 
-See [the Lustre landing page project](site/) to preview Starfield and try an interactive simulation of the Catalog example.
+See the [Starfield website](https://paul-hpa.github.io/starfield/) for a simulated Catalog update, or browse the [generated guides and API reference](https://paul-hpa.github.io/starfield/docs/).
+
+<a id="quickstart"></a>
 
 ## Quickstart
 
@@ -32,7 +34,7 @@ python3 priv/starfield_generate.py /tmp/starfield-catalog-schema.json examples/c
 (cd examples/catalog && gleam run)
 ```
 
-The first run prints **Paper quantity 10 → 14**. The [runnable example](examples/catalog/src/starfield_catalog.gleam) connects, waits for the snapshot, matches the server outcome to the generated reducer call, and reads the resulting row.
+The first run prints **Paper quantity 10 → 14**. The [runnable example](https://github.com/paul-hpa/starfield/blob/main/examples/catalog/src/starfield_catalog.gleam) connects, waits for the snapshot, matches the server outcome to the generated reducer call, and reads the resulting row.
 
 For a fresh consumer beside the checkout, run `gleam new catalog_demo` and add these entries under its existing `[dependencies]`.
 
@@ -43,15 +45,7 @@ gleam_erlang = ">= 1.3.0 and < 2.0.0"
 
 Run the same generator with `catalog_demo/src` as the destination. Copy the runnable example into that directory and run `gleam run -m starfield_catalog` in the consumer. Each successful run adds four to the current quantity.
 
-Once you have a first update, pick a [runnable example](examples/) for transaction changes, overlapping subscriptions, typed telemetry, or a shared terminal game.
-
-<!-- ## Use cases
-
-| Example | What Starfield enables |
-| --- | --- |
-| Inventory dashboard | Subscribe to stock rows for selected warehouses and render the current local view after each committed change. |
-| Collaborative task board | Call a typed reducer to move a card and redraw from the committed transaction. |
-| Operations monitor | Track selected job-status rows in a Gleam worker and rebuild the view after a network interruption. | -->
+Once you have a first update, browse the **Use cases** guide in the documentation or pick a [runnable example](https://github.com/paul-hpa/starfield/tree/main/examples). They cover transaction changes, overlapping subscriptions, typed telemetry, and reconnecting a shared terminal game.
 
 ## Runtime contract
 
@@ -66,6 +60,8 @@ Once you have a first update, pick a [runnable example](examples/) for transacti
 | `Disconnected`, `reconnect`, `close` | Reconnect is explicit. Disconnect clears the cache and resolves pending calls as uncertain. Reconnect uses the last issued token and reapplies retained handles. Wait for `Ready` again before reading. Close is idempotent. |
 
 Keep the event subject owned by the process that drives the session. To read changes received while establishing readiness, take a fresh view at `Ready`. A call times out after ten seconds without a reducer result. The cache still applies any committed changes from a late result. Starfield never automatically retries a reducer.
+
+<a id="supported-schema-types"></a>
 
 ## Supported schema types
 
@@ -87,7 +83,7 @@ The first version supports persistent tables and reducer outcomes. Procedures, v
 
 ## Reference and release checks
 
-API declarations live in [starfield](src/starfield.gleam) and [starfield/codec](src/starfield/codec.gleam). Run `gleam docs build` to render the API reference locally.
+API declarations live in [starfield](https://github.com/paul-hpa/starfield/blob/main/src/starfield.gleam) and [starfield/codec](https://github.com/paul-hpa/starfield/blob/main/src/starfield/codec.gleam). Run `gleam docs build` to render the guides and API reference locally in `build/dev/docs/starfield/`.
 
 Starfield uses [spacetimedbex 0.2.1](https://github.com/phiat/spacetimedbex/tree/v0.2.1) (MIT) for the v2 BSATN WebSocket connection, schema parsing, row encoding and decoding, and reference-counted cache storage. Starfield supplies the Gleam API, lifecycle, request correlation, transaction and readiness contracts, and offline binding generator. The separate `spacetimedb_ex` 0.2.0 package documents v1. The investigation found no publicly reusable `gleam-spacetimedb` package. The [initial transport probe](https://github.com/paul-hpa/starfield/actions/runs/48145204726) verified the packaged BEAM bridge and transport with SpacetimeDB 2.17.0.
 
@@ -108,4 +104,4 @@ The live suite starts a local server on port 3456 and a loopback-only fault prox
 
 ## License
 
-Starfield is released under [The Unlicense](LICENSE).
+Starfield is released under [The Unlicense](https://github.com/paul-hpa/starfield/blob/main/LICENSE).

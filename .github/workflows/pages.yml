@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - 'site/**'
+      - 'src/**'
+      - 'priv/**'
+      - 'gleam.toml'
+      - 'README.md'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -23,9 +27,10 @@ jobs:
       - uses: erlef/setup-beam@v1
         with:
           otp-version: '28.5'
+          elixir-version: '1.19.5'
           gleam-version: '1.14.0'
           rebar3-version: '3.28.0'
-      - name: Build the Lustre site
+      - name: Build the Lustre site and package docs
         run: bash site/build.sh
       - name: Upload site/dist
         uses: actions/upload-pages-artifact@v4

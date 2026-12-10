@@ -2,6 +2,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+bash prepare.sh
 gleam run -m lustre/dev build
 
 # Lustre emits a root-relative bundle URL. Keep it relative to the HTML so
