@@ -1,10 +1,10 @@
-<img src="https://raw.githubusercontent.com/paul-hpa/starfield/main/assets/starfield-icon.webp" alt="Starfield folded star map" width="140">
+<img src="https://raw.githubusercontent.com/Hidden-Prairie/starfield/main/assets/starfield-icon.webp" alt="Starfield folded star map" width="140">
 
 # Starfield
 
 Starfield is an unofficial SpacetimeDB client for Gleam on the Erlang VM. Generate typed bindings from a database schema, subscribe to rows, read a consistent local view, and call reducers with compiler-checked arguments.
 
-See the [Starfield website](https://paul-hpa.github.io/starfield/) for a simulated Catalog update, or browse the [generated guides and API reference](https://paul-hpa.github.io/starfield/docs/).
+See the [Starfield website](https://hidden-prairie.github.io/starfield/) for a simulated Catalog update, or browse the [generated guides and API reference](https://hidden-prairie.github.io/starfield/docs/).
 
 <a id="quickstart"></a>
 
@@ -23,7 +23,7 @@ spacetime start --listen-addr 127.0.0.1:3456 --data-dir "$(mktemp -d)"
 In another terminal, publish the example and save its schema.
 
 ```sh
-git clone https://github.com/paul-hpa/starfield.git
+git clone https://github.com/Hidden-Prairie/starfield.git
 cd starfield
 (cd fixtures/catalog && npm install)
 spacetime publish --server http://127.0.0.1:3456 --anonymous --yes \
@@ -34,7 +34,7 @@ python3 priv/starfield_generate.py /tmp/starfield-catalog-schema.json examples/c
 (cd examples/catalog && gleam run)
 ```
 
-The first run prints **Paper quantity 10 → 14**. The [runnable example](https://github.com/paul-hpa/starfield/blob/main/examples/catalog/src/starfield_catalog.gleam) connects, waits for the snapshot, matches the server outcome to the generated reducer call, and reads the resulting row.
+The first run prints **Paper quantity 10 → 14**. The [runnable example](https://github.com/Hidden-Prairie/starfield/blob/main/examples/catalog/src/starfield_catalog.gleam) connects, waits for the snapshot, matches the server outcome to the generated reducer call, and reads the resulting row.
 
 For a fresh consumer beside the checkout, run `gleam new catalog_demo` and add these entries under its existing `[dependencies]`.
 
@@ -45,7 +45,7 @@ gleam_erlang = ">= 1.3.0 and < 2.0.0"
 
 Run the same generator with `catalog_demo/src` as the destination. Copy the runnable example into that directory and run `gleam run -m starfield_catalog` in the consumer. Each successful run adds four to the current quantity.
 
-Once you have a first update, browse the **Use cases** guide in the documentation or pick a [runnable example](https://github.com/paul-hpa/starfield/tree/main/examples). They cover transaction changes, overlapping subscriptions, typed telemetry, and reconnecting a shared terminal game.
+Once you have a first update, browse the **Use cases** guide in the documentation or pick a [runnable example](https://github.com/Hidden-Prairie/starfield/tree/main/examples). They cover transaction changes, overlapping subscriptions, typed telemetry, and reconnecting a shared terminal game.
 
 ## Runtime contract
 
@@ -83,7 +83,7 @@ The first version supports persistent tables and reducer outcomes. Procedures, v
 
 ## Reference and release checks
 
-API declarations live in [starfield](https://github.com/paul-hpa/starfield/blob/main/src/starfield.gleam) and [starfield/codec](https://github.com/paul-hpa/starfield/blob/main/src/starfield/codec.gleam). Run `gleam docs build` to render the guides and API reference locally in `build/dev/docs/starfield/`.
+API declarations live in [starfield](https://github.com/Hidden-Prairie/starfield/blob/main/src/starfield.gleam) and [starfield/codec](https://github.com/Hidden-Prairie/starfield/blob/main/src/starfield/codec.gleam). Run `gleam docs build` to render the guides and API reference locally in `build/dev/docs/starfield/`.
 
 Starfield uses [spacetimedbex 0.2.1](https://github.com/phiat/spacetimedbex/tree/v0.2.1) (MIT) for the v2 BSATN WebSocket connection, schema parsing, row encoding and decoding, and reference-counted cache storage. Starfield supplies the Gleam API, lifecycle, request correlation, transaction and readiness contracts, and offline binding generator. The separate `spacetimedb_ex` 0.2.0 package documents v1. The investigation found no publicly reusable `gleam-spacetimedb` package. The [initial transport probe](https://github.com/paul-hpa/starfield/actions/runs/48145204726) verified the packaged BEAM bridge and transport with SpacetimeDB 2.17.0.
 
@@ -104,4 +104,4 @@ The live suite starts a local server on port 3456 and a loopback-only fault prox
 
 ## License
 
-Starfield is released under [The Unlicense](https://github.com/paul-hpa/starfield/blob/main/LICENSE).
+Starfield is released under [The Unlicense](https://github.com/Hidden-Prairie/starfield/blob/main/LICENSE).

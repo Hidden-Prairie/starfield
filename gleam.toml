@@ -2,13 +2,13 @@ name = "starfield"
 version = "0.1.0"
 description = "An unofficial SpacetimeDB client for Gleam on the BEAM"
 licences = ["Unlicense"]
-repository = { type = "github", user = "paul-hpa", repo = "starfield" }
+repository = { type = "github", user = "Hidden-Prairie", repo = "starfield" }
 target = "erlang"
 gleam = ">= 1.14.0 and < 2.0.0"
 
 links = [
-  { title = "Starfield website", href = "https://paul-hpa.github.io/starfield/" },
-  { title = "Runnable examples", href = "https://github.com/paul-hpa/starfield/tree/main/examples" },
+  { title = "Starfield website", href = "https://hidden-prairie.github.io/starfield/" },
+  { title = "Runnable examples", href = "https://github.com/Hidden-Prairie/starfield/tree/main/examples" },
 ]
 
 [[documentation.pages]]
