@@ -6,13 +6,14 @@ import lustre/element.{type Element}
 import lustre/element/html as h
 import lustre/event
 
-const repository = "https://github.com/paul-HPA/starfield"
+const repository = "https://github.com/Hidden-Prairie/starfield"
 
 const docs = "./docs/index.html"
 
-const catalog_example = "https://github.com/paul-HPA/starfield/blob/main/examples/catalog/src/starfield_catalog.gleam"
+const catalog_example = repository
+  <> "/blob/main/examples/catalog/src/starfield_catalog.gleam"
 
-const clone_command = "git clone https://github.com/paul-HPA/starfield.git"
+const clone_command = "git clone " <> repository <> ".git"
 
 const initial_quantity = 10
 

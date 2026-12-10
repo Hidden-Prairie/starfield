@@ -5,10 +5,10 @@ Starfield runs in a Gleam process on the Erlang VM. Use it to maintain a local v
 | I want to… | Start here | What to look for |
 | --- | --- | --- |
 | Read and update an inventory row | [Catalog quickstart](index.html#quickstart) | Subscribe, wait for the snapshot, call a generated reducer, and read the updated row after `Committed`. |
-| Report every stock transfer with its before and after counts | [Stockroom Transfer](https://github.com/paul-hpa/starfield/tree/main/examples/stockroom_transfer) | Read the two affected rows from the same `Changed` transaction. A rejected transfer produces no change line. |
-| Combine a department feed with pinned items | [Backstage Cue Board](https://github.com/paul-hpa/starfield/tree/main/examples/backstage_cue_board) | Keep one handle per query set. A cue covered by both remains visible after either handle is removed. |
-| Monitor structured telemetry | [Cold-Chain Monitor](https://github.com/paul-hpa/starfield/tree/main/examples/cold_chain_monitor) | Decode a list of readings, a status variant, an optional diagnostic note, and a server timestamp. |
-| Keep a shared board in sync through a disconnect | [Starcatchers](https://github.com/paul-hpa/starfield/tree/main/examples/starcatchers) | Reconnect the same client, wait for a fresh view, and avoid replaying uncertain moves. |
+| Report every stock transfer with its before and after counts | [Stockroom Transfer](https://github.com/Hidden-Prairie/starfield/tree/main/examples/stockroom_transfer) | Read the two affected rows from the same `Changed` transaction. A rejected transfer produces no change line. |
+| Combine a department feed with pinned items | [Backstage Cue Board](https://github.com/Hidden-Prairie/starfield/tree/main/examples/backstage_cue_board) | Keep one handle per query set. A cue covered by both remains visible after either handle is removed. |
+| Monitor structured telemetry | [Cold-Chain Monitor](https://github.com/Hidden-Prairie/starfield/tree/main/examples/cold_chain_monitor) | Decode a list of readings, a status variant, an optional diagnostic note, and a server timestamp. |
+| Keep a shared board in sync through a disconnect | [Starcatchers](https://github.com/Hidden-Prairie/starfield/tree/main/examples/starcatchers) | Reconnect the same client, wait for a fresh view, and avoid replaying uncertain moves. |
 
 ## Generate bindings for your schema
 

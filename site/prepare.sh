@@ -19,5 +19,5 @@ printf '%s\n' '// This site serves one version of the documentation.' > "$docs/d
 # commit, which may predate the tag or contain changes since that release.
 revision=$(git rev-parse HEAD)
 find "$docs" -name '*.html' -exec sed -E -i.bak \
-  "s|(https://github.com/paul-hpa/starfield/blob/)v[0-9][^/\"]*/src/|\1${revision}/src/|g" {} +
+  "s|(https://github.com/Hidden-Prairie/starfield/blob/)v[0-9][^/\"]*/src/|\1${revision}/src/|g" {} +
 find "$docs" -name '*.html.bak' -delete
