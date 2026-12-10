@@ -43,13 +43,13 @@ Run the same generator with `catalog_demo/src` as the destination. Copy the runn
 
 Once you have a first update, pick a [runnable example](examples/) for transaction changes, overlapping subscriptions, typed telemetry, or a shared terminal game.
 
-## Use cases
+<!-- ## Use cases
 
 | Example | What Starfield enables |
 | --- | --- |
 | Inventory dashboard | Subscribe to stock rows for selected warehouses and render the current local view after each committed change. |
 | Collaborative task board | Call a typed reducer to move a card and redraw from the committed transaction. |
-| Operations monitor | Track selected job-status rows in a Gleam worker and rebuild the view after a network interruption. |
+| Operations monitor | Track selected job-status rows in a Gleam worker and rebuild the view after a network interruption. | -->
 
 ## Runtime contract
 
