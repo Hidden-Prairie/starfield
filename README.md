@@ -85,7 +85,7 @@ The first version supports persistent tables and reducer outcomes. Procedures, v
 
 API declarations live in [starfield](https://github.com/Hidden-Prairie/starfield/blob/main/src/starfield.gleam) and [starfield/codec](https://github.com/Hidden-Prairie/starfield/blob/main/src/starfield/codec.gleam). Run `gleam docs build` to render the guides and API reference locally in `build/dev/docs/starfield/`.
 
-Starfield uses [spacetimedbex 0.2.1](https://github.com/phiat/spacetimedbex/tree/v0.2.1) (MIT) for the v2 BSATN WebSocket connection, schema parsing, row encoding and decoding, and reference-counted cache storage. Starfield supplies the Gleam API, lifecycle, request correlation, transaction and readiness contracts, and offline binding generator. The separate `spacetimedb_ex` 0.2.0 package documents v1. The investigation found no publicly reusable `gleam-spacetimedb` package. The [initial transport probe](https://github.com/paul-hpa/starfield/actions/runs/48145204726) verified the packaged BEAM bridge and transport with SpacetimeDB 2.17.0.
+Starfield uses [spacetimedbex 0.2.1](https://github.com/phiat/spacetimedbex/tree/v0.2.1) (MIT) for the v2 BSATN WebSocket connection, schema parsing, row encoding and decoding, and reference-counted cache storage. Starfield supplies the Gleam API, lifecycle, request correlation, transaction and readiness contracts, and offline binding generator. The separate `spacetimedb_ex` 0.2.0 package documents v1. The investigation found no publicly reusable `gleam-spacetimedb` package. The [organization’s verification run](https://github.com/Hidden-Prairie/starfield/actions/runs/48671327667) exercised the packaged BEAM bridge and transport with SpacetimeDB 2.17.0.
 
 Run the checks from the repository root.
 
