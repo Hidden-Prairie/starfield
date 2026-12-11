@@ -42,8 +42,17 @@ jobs:
           before=$(git rev-parse HEAD)
           bash .github/scripts/sync-personal.sh ./.sync-source
           if [ "$(git rev-parse HEAD)" != "$before" ]; then
-            git push origin HEAD:refs/heads/main
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            if ! git push origin HEAD:refs/heads/main; then
+              echo "::error title=Starfield sync::Could not push to organization main. Check the push error in the job log."
+              printf '%s\n' 'Could not push to organization main. If the branch advanced, start a new sync run.' >> "$GITHUB_STEP_SUMMARY"
+              exit 1
+            fi
+            if git diff --quiet "$before" HEAD; then
+              printf '%s\n' 'Recorded changes that were already public. No rebuild needed.' >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              printf '%s\n' 'Published shared changes to organization main. Package checks and Pages run next.' >> "$GITHUB_STEP_SUMMARY"
+            fi
           fi
 
   follow-up:

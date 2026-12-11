@@ -1,4 +1,4 @@
-<img src="https://raw.githubusercontent.com/Hidden-Prairie/starfield/main/assets/starfield-icon.webp" alt="Starfield folded star map" width="140">
+<p align="center"><img src="https://raw.githubusercontent.com/Hidden-Prairie/starfield/main/assets/starfield-icon.webp" alt="Starfield folded star map" width="140"></p>
 
 # Starfield
 

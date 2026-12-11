@@ -23,3 +23,15 @@ Resolve overlapping changes in this repository so the sync can apply cleanly,
 or publish the pending changes manually and include their full source SHA in a
 `Starfield-Source` trailer. If the publish succeeds but triggering Pages or
 package checks fails, rerun the failed follow-up job from the run summary.
+
+To diagnose a failure, open the run in **Actions** and check its **Summary**.
+For the Git output, click **sync** under **All jobs** and expand
+**Publish shared project changes**, or run:
+
+```sh
+gh run view RUN_ID --repo Hidden-Prairie/starfield --log-failed
+```
+
+Keep public links and other shared code on personal `main`. Use the
+organization repository for its own workflow and Pages configuration. Editing
+the same part of a shared file in both repositories can block the next sync.
