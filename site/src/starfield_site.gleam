@@ -143,10 +143,6 @@ fn hero(motion_paused: Bool) -> Element(Msg) {
   }
   h.section([a.class("wrap hero"), a.aria_labelledby("hero-title")], [
     h.div([a.class("hero-copy")], [
-      h.p([a.class("eyebrow hero-tag")], [
-        h.span([a.class("signal"), a.aria_hidden(True)], []),
-        h.text("Gleam × SpacetimeDB"),
-      ]),
       h.h1([a.id("hero-title")], [
         h.text("Real-time data."),
         h.br([]),
@@ -166,11 +162,6 @@ fn hero(motion_paused: Bool) -> Element(Msg) {
           h.text("Try the demo"),
           glyph("↓"),
         ]),
-      ]),
-      h.p([a.class("eyebrow hero-meta")], [
-        h.text("Open source"),
-        glyph("/"),
-        h.text("Erlang / OTP"),
       ]),
     ]),
     h.figure([a.class("atlas")], [

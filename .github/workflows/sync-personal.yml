@@ -1,0 +1,64 @@
+name: Sync Starfield from personal main
+
+on:
+  schedule:
+    - cron: '17,47 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-personal-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Hidden-Prairie/starfield' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.sync.outputs.changed }}
+    steps:
+      - name: Check out organization main
+        uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Check out private personal main with a read-only key
+        uses: actions/checkout@v6
+        with:
+          repository: paul-HPA/starfield
+          ref: main
+          fetch-depth: 0
+          ssh-key: ${{ secrets.PERSONAL_STARFIELD_READ_KEY }}
+          persist-credentials: false
+          path: .sync-source
+      - name: Publish shared project changes
+        id: sync
+        run: |
+          before=$(git rev-parse HEAD)
+          bash .github/scripts/sync-personal.sh ./.sync-source
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then
+            git push origin HEAD:refs/heads/main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  follow-up:
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # A push made with GITHUB_TOKEN does not fire push-triggered workflows.
+      - name: Start the package checks
+        run: gh workflow run transport.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Rebuild GitHub Pages
+        if: ${{ !cancelled() }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
